@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ortografía por niveles (3º–6º) · Gota Educativa</title>
+  <style>
+    :root{
+      --bg0:#070814;
+      --bg1:#0b0d1f;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.09);
+      --border:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --muted2:rgba(255,255,255,.55);
+      --good:#2ee59d;
+      --bad:#ff5577;
+      --warn:#ffd166;
+      --accent:#7c5cff;
+      --accent2:#3fe0ff;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:14px;
+      --btn:#121536;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(124,92,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 90% 15%, rgba(63,224,255,.18), transparent 60%),
+        radial-gradient(700px 600px at 50% 100%, rgba(255,209,102,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--text);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:22px}
+
+    .topbar{
+      display:flex;gap:14px;align-items:center;justify-content:space-between;
+      padding:16px 18px;border:1px solid var(--border);background:var(--card);
+      border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:240px}
+    .drop{
+      width:38px;height:38px;border-radius:14px 14px 18px 18px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(124,92,255,.25);
+      position:relative;overflow:hidden;
+    }
+    .drop::after{
+      content:"";position:absolute;inset:-40% -40%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.65), transparent 45%);
+      transform: rotate(20deg);
+      opacity:.45;
+    }
+    .brand h1{margin:0;font-size:15px;line-height:1.1;letter-spacing:.2px}
+    .brand p{margin:2px 0 0;color:var(--muted2);font-size:12px}
+
+    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+    .btn{
+      appearance:none;border:1px solid var(--border);background:var(--btn);
+      color:var(--text);padding:10px 12px;border-radius:12px;
+      cursor:pointer;transition:transform .08s ease, background .2s ease, border-color .2s ease;
+      font-weight:650;font-size:13px;display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18);background:rgba(18,21,54,.9)}
+    .btn:active{transform:translateY(0px) scale(.99)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(124,92,255,.95), rgba(63,224,255,.60));
+      border-color:rgba(255,255,255,.18);
+      color:#0b0d1f;
+    }
+    .btn.ghost{background:transparent}
+
+    .grid{display:grid;grid-template-columns: 1.15fr .85fr;gap:16px;margin-top:16px}
+    @media (max-width: 980px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:1px solid var(--border);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding:14px 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .card .head h2{margin:0;font-size:14px;letter-spacing:.2px}
+    .card .head .sub{color:var(--muted2);font-size:12px}
+    .card .body{padding:14px 16px}
+
+    .tabs{display:flex;flex-wrap:wrap;gap:8px}
+    .tab{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      padding:9px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:750;
+      font-size:12px;
+      color:var(--muted);
+      user-select:none;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .tab strong{color:var(--text)}
+    .tab.active{background:rgba(124,92,255,.20);border-color:rgba(124,92,255,.55);color:var(--text)}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .pill .dot{width:9px;height:9px;border-radius:99px;background:var(--warn);box-shadow:0 0 0 3px rgba(255,209,102,.18)}
+
+    .qbox{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.15);
+      border-radius:var(--radius2);
+      padding:14px;
+    }
+    .qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .qmeta{color:var(--muted2);font-size:12px}
+    .qtitle{font-size:18px;font-weight:900;letter-spacing:.2px;margin:0}
+    .qprompt{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+
+    .choices{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .choice{
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      padding:12px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      font-weight:850;font-size:16px;
+      transition:transform .08s ease, border-color .2s ease, background .2s ease;
+      user-select:none;
+    }
+    .choice:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+    .choice:active{transform:translateY(0px) scale(.99)}
+    .choice small{font-weight:650;font-size:12px;color:var(--muted2)}
+
+    .choice.good{border-color:rgba(46,229,157,.65);background:rgba(46,229,157,.12)}
+    .choice.bad{border-color:rgba(255,85,119,.65);background:rgba(255,85,119,.12)}
+
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .progress{
+      flex:1;min-width:220px;
+      height:12px;border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .progress > i{display:block;height:100%;width:0%;background:linear-gradient(90deg, rgba(124,92,255,.95), rgba(63,224,255,.85));}
+    .stat{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .chip{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:8px 10px;
+      color:var(--muted);
+      font-size:12px;
+      display:inline-flex;align-items:center;gap:8px;
+      white-space:nowrap;
+    }
+    .chip b{color:var(--text)}
+
+    .note{color:var(--muted2);font-size:12px;line-height:1.35;margin-top:10px}
+    .sep{height:1px;background:rgba(255,255,255,.08);margin:14px 0}
+
+    .list{
+      display:grid;gap:10px;
+    }
+    .mini{
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px;
+    }
+    .mini h3{margin:0 0 8px;font-size:13px}
+    .mini p{margin:0;color:var(--muted2);font-size:12px;line-height:1.35}
+
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11px; padding:.15rem .35rem; border:1px solid rgba(255,255,255,.12); border-bottom-color: rgba(255,255,255,.20); border-radius:8px; background:rgba(0,0,0,.18); color:var(--text)}
+
+    dialog{
+      border:none;border-radius:18px;max-width:860px;width:min(860px,calc(100vw - 26px));
+      background:rgba(9,10,25,.96);color:var(--text);box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    dialog::backdrop{background:rgba(0,0,0,.55)}
+    .dlgHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.10)}
+    .dlgHead h3{margin:0;font-size:14px}
+    .dlgBody{padding:14px 16px}
+    textarea{
+      width:100%;min-height:280px;resize:vertical;
+      border-radius:14px;border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.25);color:var(--text);
+      padding:12px;font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:12px;line-height:1.35;
+    }
+
+    .watermark{
+      position:fixed;left:14px;bottom:10px;
+      color:rgba(255,255,255,.14);
+      font-weight:900;letter-spacing:.6px;
+      font-size:12px;pointer-events:none;user-select:none;
+      text-transform:uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="drop" aria-hidden="true"></div>
+        <div>
+          <h1>Ortografía por niveles (3º–6º)</h1>
+          <p>Juego rápido: elige la opción correcta · progreso guardado</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="btnHelp" title="Instrucciones"><span>❓</span> Instrucciones</button>
+        <button class="btn ghost" id="btnEdit" title="Editar banco de palabras"><span>🛠️</span> Banco</button>
+        <button class="btn" id="btnReset" title="Borrar progreso"><span>🔄</span> Reiniciar</button>
+        <button class="btn primary" id="btnNew" title="Siguiente pregunta"><span>🎯</span> Siguiente</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card" aria-label="Juego">
+        <div class="head">
+          <div>
+            <h2>Niveles</h2>
+            <div class="sub">3º, 4º, 5º, 6º (con repaso final)</div>
+          </div>
+          <div class="pill" id="rulePill"><span class="dot" aria-hidden="true"></span><span id="ruleName">—</span></div>
+        </div>
+        <div class="body">
+          <div class="tabs" id="tabs"></div>
+          <div class="sep"></div>
+
+          <div class="qbox" id="qbox">
+            <div class="qtop">
+              <div>
+                <p class="qmeta" id="qmeta">—</p>
+                <h2 class="qtitle" id="qtitle">Pulsa “Siguiente” para empezar</h2>
+                <p class="qprompt" id="qprompt">Elige la palabra bien escrita (o el plural correcto). Las opciones se mezclan.</p>
+              </div>
+              <div class="chip" title="Racha"><span>🔥</span> <b id="streak">0</b></div>
+            </div>
+
+            <div class="choices" id="choices"></div>
+
+            <div class="bar">
+              <div class="progress" aria-label="Progreso del nivel"><i id="pbar"></i></div>
+              <div class="stat">
+                <div class="chip"><span>✅</span> <b id="ok">0</b> aciertos</div>
+                <div class="chip"><span>❌</span> <b id="fail">0</b> fallos</div>
+                <div class="chip"><span>🏁</span> <b id="done">0</b>%</div>
+              </div>
+            </div>
+
+            <p class="note" id="note">
+              Consejo rápido: si quieres hacer “dictado”, muestra solo la frase/pista, que el alumnado escriba en libreta y luego comparas con la respuesta correcta aquí.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Panel del docente">
+        <div class="head">
+          <div>
+            <h2>Panel del docente</h2>
+            <div class="sub">Qué se trabaja en cada nivel</div>
+          </div>
+          <div class="pill"><span class="dot" aria-hidden="true" style="background:var(--accent2);box-shadow:0 0 0 3px rgba(63,224,255,.14)"></span> <span>Listo para clase</span></div>
+        </div>
+        <div class="body">
+          <div class="list" id="teacherPanel"></div>
+
+          <div class="sep"></div>
+          <div class="mini">
+            <h3>Atajos</h3>
+            <p>
+              <span class="kbd">Espacio</span> siguiente · <span class="kbd">1</span>/<span class="kbd">2</span>/<span class="kbd">3</span>/<span class="kbd">4</span> cambia de nivel · <span class="kbd">R</span> reiniciar.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="watermark">GOTA EDUCATIVA</div>
+
+  <!-- Ayuda -->
+  <dialog id="dlgHelp">
+    <div class="dlgHead">
+      <h3>Cómo se juega</h3>
+      <button class="btn" data-close>✖</button>
+    </div>
+    <div class="dlgBody">
+      <div class="mini" style="margin-bottom:10px">
+        <h3>Modo rápido (recomendado)</h3>
+        <p>
+          1) Elige un nivel. 2) Pulsa <b>Siguiente</b>. 3) El alumnado selecciona la opción correcta.
+          La app marca <b>verde</b> si acierta y <b>rojo</b> si falla.
+        </p>
+      </div>
+      <div class="mini" style="margin-bottom:10px">
+        <h3>Para trabajar por “misiones” (reglas)</h3>
+        <p>
+          Cada pregunta pertenece a una regla (se ve arriba). Puedes pedirles: “Hoy solo HUE/HIE”
+          y cambiar de pregunta hasta que salga esa regla.
+        </p>
+      </div>
+      <div class="mini">
+        <h3>Progreso</h3>
+        <p>
+          El progreso se guarda en el navegador (local). Si reinicias, se borra el porcentaje y los aciertos/fallos.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Editor de banco -->
+  <dialog id="dlgEdit">
+    <div class="dlgHead">
+      <h3>Banco de palabras (editable)</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+        <button class="btn" id="btnExport">⬇ Exportar</button>
+        <button class="btn" id="btnImport">⬆ Importar</button>
+        <button class="btn primary" id="btnSaveBank">💾 Guardar</button>
+        <button class="btn" data-close>✖</button>
+      </div>
+    </div>
+    <div class="dlgBody">
+      <p class="note" style="margin-top:0">
+        Aquí puedes añadir o cambiar palabras sin tocar el resto del juego. Mantén el formato JSON.
+      </p>
+      <textarea id="bankArea" spellcheck="false"></textarea>
+      <p class="note">
+        Sugerencia: para añadir preguntas, copia una existente y cambia <span class="kbd">prompt</span>, <span class="kbd">correct</span> y <span class="kbd">distractors</span>.
+      </p>
+    </div>
+  </dialog>
+
+  <script>
+    /**********************
+     *  ORTOGRAFÍA · CANVAS
+     *  Todo en un único HTML
+     **********************/
+
+    const LS_KEY = 'gota_ortografia_v1_progress';
+    const LS_BANK = 'gota_ortografia_v1_bank';
+
+    const RULES = {
+      IA: 'Palabras acabadas en -ía',
+      CION: 'Palabras en -ción / -sión',
+      ABA: 'Palabras acabadas en -aba',
+      HUEHIE: 'Palabras que empiezan por HUE / HIE',
+      GEO: 'Palabras que empiezan por GEO',
+      BIR: 'Verbos acabados en -BIR',
+      AJE: 'Palabras acabadas en -aje / -jero / -jera / -jería',
+      ILLO: 'Palabras con -illo',
+      PLURAL_Y: 'Plural de palabras acabadas en -y (rey → reyes)',
+      MPNV: 'Palabras con MP / MB / NV'
+    };
+
+    // Banco por defecto (editable). Cada item genera una pregunta de elección múltiple.
+    // Estructura:
+    // { grade:3|4|5|6, rule:'ABA'|'IA'|..., type:'choose'|'plural'|'missing', prompt:'...', correct:'...', distractors:['...','...'], note:'...' }
+    const DEFAULT_BANK = [
+      // ===== 3º =====
+      {grade:3, rule:'ABA', type:'choose', prompt:'Elige la forma correcta (pasado):', correct:'cantaba', distractors:['cantava','cantabaa'], note:'Los verbos en pretérito imperfecto de 1ª conjugación terminan en -aba.'},
+      {grade:3, rule:'ABA', type:'choose', prompt:'Elige la forma correcta (pasado):', correct:'jugaba', distractors:['jugava','jugabaa'], note:''},
+      {grade:3, rule:'ABA', type:'choose', prompt:'Elige la forma correcta (pasado):', correct:'saltaba', distractors:['saltava','saltabaa'], note:''},
+
+      {grade:3, rule:'ILLO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'caballito', distractors:['cabayito','caballlito'], note:'-illo suele escribirse con ll.'},
+      {grade:3, rule:'ILLO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'castillo', distractors:['castiyo','castilllo'], note:''},
+      {grade:3, rule:'ILLO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'anillo', distractors:['aniyo','anilllo'], note:''},
+
+      {grade:3, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra que empieza por HUE:', correct:'huevo', distractors:['uevo','guevo'], note:'HUE y HIE se escriben con H.'},
+      {grade:3, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra que empieza por HIE:', correct:'hielo', distractors:['ielo','gielo'], note:''},
+      {grade:3, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'hueso', distractors:['ueso','gueso'], note:''},
+
+      {grade:3, rule:'PLURAL_Y', type:'plural', prompt:'Escribe/elige el plural correcto de:', correct:'reyes', distractors:['reys','reies'], note:'Si acaban en -y tras vocal: -y → -yes.' , base:'rey'},
+      {grade:3, rule:'PLURAL_Y', type:'plural', prompt:'Plural correcto de:', correct:'bueyes', distractors:['bueys','bueies'], note:'Excepción frecuente en primaria: buey → bueyes.', base:'buey'},
+      {grade:3, rule:'PLURAL_Y', type:'plural', prompt:'Plural correcto de:', correct:'leyes', distractors:['leys','leies'], note:'ley → leyes', base:'ley'},
+
+      {grade:3, rule:'MPNV', type:'missing', prompt:'Completa con M o N:', correct:'campo', distractors:['canpo','capmo'], note:'Antes de P va M (mp).', mask:'ca__po'},
+      {grade:3, rule:'MPNV', type:'missing', prompt:'Completa con M o N:', correct:'tambor', distractors:['tanbor','tabmor'], note:'Antes de B va M (mb).', mask:'ta__bor'},
+      {grade:3, rule:'MPNV', type:'missing', prompt:'Completa con N o V:', correct:'invierno', distractors:['inbierno','imvierno'], note:'Se escribe NV: invierno.', mask:'i__ierno'},
+
+      // ===== 4º =====
+      {grade:4, rule:'IA', type:'choose', prompt:'Elige la palabra acabada en -ía:', correct:'alegría', distractors:['alegrìa','alegria'], note:'Acento en -ía (hiato).'},
+      {grade:4, rule:'IA', type:'choose', prompt:'Elige la palabra acabada en -ía:', correct:'policía', distractors:['policia','policìa'], note:''},
+      {grade:4, rule:'IA', type:'choose', prompt:'Elige la palabra acabada en -ía:', correct:'biología', distractors:['biologia','biologìa'], note:''},
+
+      {grade:4, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'nación', distractors:['nacion','nasión'], note:'Muchas palabras terminan en -ción (con tilde).'},
+      {grade:4, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'información', distractors:['informacion','informasión'], note:''},
+      {grade:4, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'televisión', distractors:['television','telebisión'], note:'En algunas palabras aparece -sión: televisión.'},
+
+      {grade:4, rule:'GEO', type:'choose', prompt:'Elige la palabra que empieza por GEO:', correct:'geografía', distractors:['jeografía','geografia'], note:'GEO- suele escribirse con G; a veces lleva tilde como geografía.'},
+      {grade:4, rule:'GEO', type:'choose', prompt:'Elige la palabra que empieza por GEO:', correct:'geología', distractors:['jeología','geologia'], note:''},
+
+      {grade:4, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'vivir', distractors:['vibir','bivir'], note:'Ojo: vivir se escribe con V.'},
+      {grade:4, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'hervir', distractors:['ervir','hervirh'], note:'Hervir empieza por H y lleva V.'},
+      {grade:4, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'servir', distractors:['cervir','serbir'], note:'Servir se escribe con V.'},
+
+      {grade:4, rule:'MPNV', type:'missing', prompt:'Completa la palabra:', correct:'empleo', distractors:['enpleo','epmleo'], note:'Antes de P va M: em-pleo.', mask:'e__pleo'},
+      {grade:4, rule:'MPNV', type:'missing', prompt:'Completa la palabra:', correct:'envío', distractors:['enbío','embío'], note:'Se escribe con NV: envío.', mask:'e__ío'},
+
+      {grade:4, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'viaje', distractors:['viage','viajeh'], note:'Palabras en -aje suelen llevar J (viaje, mensaje, paisaje).'},
+      {grade:4, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'mensaje', distractors:['mensage','mensajje'], note:''},
+
+      // ===== 5º =====
+      {grade:5, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'expansión', distractors:['expanción','espansión'], note:'Expansión termina en -sión.'},
+      {grade:5, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'decisión', distractors:['decición','desición'], note:'Decisión termina en -sión.'},
+      {grade:5, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'producción', distractors:['produccion','produsión'], note:'Producción termina en -cción.'},
+
+      {grade:5, rule:'IA', type:'choose', prompt:'Elige la palabra correcta:', correct:'energía', distractors:['energia','energìa'], note:''},
+      {grade:5, rule:'IA', type:'choose', prompt:'Elige la palabra correcta:', correct:'fantasía', distractors:['fantasia','fantasìa'], note:''},
+
+      {grade:5, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'hierba', distractors:['ierba','yerva'], note:'HIE- con H: hierba.'},
+      {grade:5, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'huelga', distractors:['uelga','juelga'], note:''},
+
+      {grade:5, rule:'GEO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'geometría', distractors:['jeometría','geometria'], note:'Geometría lleva tilde.'},
+      {grade:5, rule:'GEO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'geopolítica', distractors:['jeopolítica','geopolitica'], note:''},
+
+      {grade:5, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'escribir', distractors:['escrebir','escrivir'], note:'En este nivel trabajamos verbos en -bir (sin vivir/hervir/servir).'},
+
+      {grade:5, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'recibir', distractors:['resibir','recivir'], note:''},
+
+      {grade:5, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'prohibir', distractors:['proivir','prohibirh'], note:''},
+
+      {grade:5, rule:'MPNV', type:'missing', prompt:'Completa con MP/MB/NV:', correct:'compañía', distractors:['conpañía','copmañía'], note:'Antes de P va M: compañía.', mask:'co__añía'},
+      {grade:5, rule:'MPNV', type:'missing', prompt:'Completa con MP/MB/NV:', correct:'enviar', distractors:['embiar','enbiar'], note:'NV: enviar.', mask:'e__iar'},
+      {grade:5, rule:'MPNV', type:'missing', prompt:'Completa con MP/MB/NV:', correct:'también', distractors:['tanbién','tabmién'], note:'MB: también.', mask:'ta__ién'},
+
+      {grade:5, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'paisaje', distractors:['paisage','paisajje'], note:'Paisaje termina en -aje (con j).'},
+      {grade:5, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'viajero', distractors:['viajero', 'viagero'], note:'Viajero termina en -jero (con j).'},
+      {grade:5, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'mensajería', distractors:['mensagería','mensajeria'], note:'Mensajería termina en -jería (con j y tilde).'},
+
+      // ===== 6º (repaso mixto) =====
+      {grade:6, rule:'IA', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'poesía', distractors:['poesia','poesìa'], note:'-ía con tilde.'},
+      {grade:6, rule:'IA', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'teoría', distractors:['teoria','teorìa'], note:''},
+
+      {grade:6, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'precisión', distractors:['precición','presición'], note:'Precisión termina en -sión.'},
+      {grade:6, rule:'CION', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'organización', distractors:['organisación','organizacion'], note:'Organización termina en -ción (con tilde).'},
+
+      {grade:6, rule:'ABA', type:'choose', prompt:'Elige la forma correcta:', correct:'estudiaba', distractors:['estudiava','estudiabaa'], note:''},
+
+      {grade:6, rule:'HUEHIE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'hiedra', distractors:['iedra','yedra'], note:'HIE- con H: hiedra.'},
+
+      {grade:6, rule:'GEO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'geografía', distractors:['jeografía','geografia'], note:'Geografía empieza por GEO y lleva tilde.'},
+
+      {grade:6, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'vivir', distractors:['vibir','bivir'], note:'En 6º aparecen vivir, hervir y servir mezclados con otros verbos en -bir.'},
+      {grade:6, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'hervir', distractors:['ervir','hervirh'], note:''},
+      {grade:6, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'servir', distractors:['serbir','cervir'], note:''},
+      {grade:6, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'escribir', distractors:['escrebir','escrivir'], note:''},
+      {grade:6, rule:'BIR', type:'choose', prompt:'Elige el verbo bien escrito:', correct:'recibir', distractors:['resibir','recivir'], note:''},
+
+      {grade:6, rule:'ILLO', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'bolsillo', distractors:['bolsiyo','bolsilllo'], note:''},
+
+      {grade:6, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'garaje', distractors:['garage','garageh'], note:'Garaje termina en -aje (con j).'},
+      {grade:6, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'relojero', distractors:['relogero','relojhero'], note:'Relojero termina en -jero (con j).'},
+      {grade:6, rule:'AJE', type:'choose', prompt:'Elige la palabra bien escrita:', correct:'relojería', distractors:['relogería','relojeria'], note:'Relojería termina en -jería (con j y tilde).'},
+
+      {grade:6, rule:'PLURAL_Y', type:'plural', prompt:'Plural correcto de:', correct:'héroes', distractors:['héroys','héroies'], note:'Ojo: héroe no acaba en y, aquí es una trampa 😉 (elige el plural real).', base:'héroe'},
+      {grade:6, rule:'PLURAL_Y', type:'plural', prompt:'Plural correcto de:', correct:'reyes', distractors:['reys','reies'], note:'Si acaba en -y tras vocal: -y → -yes.', base:'rey'},
+
+      {grade:6, rule:'MPNV', type:'missing', prompt:'Completa con MP/MB/NV:', correct:'invento', distractors:['imbento','invemto'], note:'NV: invento.', mask:'i__ento'},
+      {grade:6, rule:'MPNV', type:'missing', prompt:'Completa con MP/MB/NV:', correct:'bombilla', distractors:['bonbilla','bomvilla'], note:'MB: bombilla.', mask:'bo__illa'}
+    ];
+
+    /**********************
+     *  ESTADO + UTILIDADES
+     **********************/
+
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function safeJsonParse(str, fallback){
+      try{ return JSON.parse(str); }catch{ return fallback; }
+    }
+
+    function uid(){
+      return Math.random().toString(16).slice(2)+Date.now().toString(16);
+    }
+
+    // Normaliza: cada pregunta obtiene un id estable si no existía
+    function ensureIds(bank){
+      return bank.map(q => ({ id: q.id || `${q.grade}_${q.rule}_${uid()}`, ...q }));
+    }
+
+    // Carga banco editable
+    function loadBank(){
+      const raw = localStorage.getItem(LS_BANK);
+      if(!raw){
+        const withIds = ensureIds(DEFAULT_BANK);
+        localStorage.setItem(LS_BANK, JSON.stringify(withIds, null, 2));
+        return withIds;
+      }
+      const parsed = safeJsonParse(raw, null);
+      if(!Array.isArray(parsed) || parsed.length===0){
+        const withIds = ensureIds(DEFAULT_BANK);
+        localStorage.setItem(LS_BANK, JSON.stringify(withIds, null, 2));
+        return withIds;
+      }
+      // Asegura ids
+      const withIds = ensureIds(parsed);
+      localStorage.setItem(LS_BANK, JSON.stringify(withIds, null, 2));
+      return withIds;
+    }
+
+    function loadProgress(){
+      const raw = localStorage.getItem(LS_KEY);
+      const base = { activeGrade: 3, seen: {}, ok:0, fail:0, streak:0 };
+      const parsed = raw ? safeJsonParse(raw, base) : base;
+      return { ...base, ...parsed };
+    }
+
+    function saveProgress(){
+      localStorage.setItem(LS_KEY, JSON.stringify(state.progress));
+    }
+
+    const state = {
+      bank: loadBank(),
+      progress: loadProgress(),
+      activeGrade: 3,
+      current: null,
+      locked: false,
+    };
+
+    // Si había guardado nivel
+    if([3,4,5,6].includes(state.progress.activeGrade)) state.activeGrade = state.progress.activeGrade;
+
+    /**********************
+     *  SELECCIÓN DE PREGUNTAS
+     **********************/
+
+    function questionsForGrade(grade){
+      const qs = state.bank.filter(q => q.grade === grade);
+      return qs;
+    }
+
+    function gradeTitle(g){
+      if(g===3) return 'Nivel 3º';
+      if(g===4) return 'Nivel 4º';
+      if(g===5) return 'Nivel 5º';
+      if(g===6) return 'Nivel 6º (repaso)';
+      return `Nivel ${g}`;
+    }
+
+    function calcGradeProgress(grade){
+      const qs = questionsForGrade(grade);
+      if(qs.length===0) return {pct:0, seen:0, total:0};
+      const seenCount = qs.filter(q => !!state.progress.seen[q.id]).length;
+      const pct = Math.round((seenCount/qs.length)*100);
+      return {pct, seen: seenCount, total: qs.length};
+    }
+
+    function pickNextQuestion(){
+      const qs = questionsForGrade(state.activeGrade);
+      if(qs.length===0) return null;
+
+      // Preferir no vistas; si ya todas vistas, mezclar todo
+      const unseen = qs.filter(q => !state.progress.seen[q.id]);
+      const pool = unseen.length ? unseen : qs;
+      const q = pool[Math.floor(Math.random()*pool.length)];
+      return q;
+    }
+
+    function buildChoices(q){
+      // choices = correct + distractors (mezcladas)
+      const base = [q.correct, ...(q.distractors||[])].filter(Boolean);
+      return shuffle(base).slice(0, 4); // máximo 4 para hacerlo ágil
+    }
+
+    /**********************
+     *  UI
+     **********************/
+
+    const elTabs = $('#tabs');
+    const elTeacher = $('#teacherPanel');
+    const elRuleName = $('#ruleName');
+    const elQmeta = $('#qmeta');
+    const elQtitle = $('#qtitle');
+    const elQprompt = $('#qprompt');
+    const elChoices = $('#choices');
+    const elOk = $('#ok');
+    const elFail = $('#fail');
+    const elDone = $('#done');
+    const elPbar = $('#pbar');
+    const elStreak = $('#streak');
+    const elNote = $('#note');
+
+    // Pasa automáticamente al siguiente nivel cuando el actual llega al 100%
+    function autoAdvanceLevel(){
+      const order = [3,4,5,6];
+      const idx = order.indexOf(state.activeGrade);
+      const nextGrade = order[idx+1];
+
+      elNote.textContent = '¡Nivel completado! Pasando automáticamente al siguiente…';
+
+      if(!nextGrade){
+        // Último nivel (6º): se queda aquí
+        return;
+      }
+
+      setTimeout(()=>{
+        setGrade(nextGrade);
+        next();
+      }, 650);
+    }
+
+    function renderTabs(){
+      const grades = [3,4,5,6];
+      elTabs.innerHTML = '';
+      for(const g of grades){
+        const p = calcGradeProgress(g);
+        const btn = document.createElement('div');
+        btn.className = 'tab' + (state.activeGrade===g ? ' active' : '');
+        btn.tabIndex = 0;
+        btn.setAttribute('role','button');
+        btn.innerHTML = `<strong>${gradeTitle(g)}</strong> <span style="opacity:.7">·</span> <span>${p.pct}%</span>`;
+        btn.addEventListener('click', ()=> setGrade(g));
+        btn.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') setGrade(g); });
+        elTabs.appendChild(btn);
+      }
+    }
+
+    function renderTeacherPanel(){
+      const byGrade = {
+        3: [
+          ['-aba', 'Verbos en imperfecto: cantaba, jugaba…'],
+          ['-illo', 'Diminutivos/terminaciones: castillo, anillo…'],
+          ['HUE/HIE', 'huevo, hueso, hielo…'],
+          ['Plural -y', 'rey→reyes, ley→leyes, buey→bueyes'],
+          ['MP/MB/NV', 'campo, tambor, invierno…'],
+        ],
+        4: [
+          ['-ía', 'alegría, policía, biología…'],
+          ['-ción/-sión', 'nación, información, televisión…'],
+          ['GEO-', 'geografía, geología…'],
+          ['-BIR', 'En 5º: escribir/recibir/prohibir… · En 6º: vivir, hervir, servir + otros -bir'],
+          ['-aje/-jería', 'viaje, mensaje, viajero, mensajería…'],
+          ['MP/MB/NV', 'empleo, envío…'],
+        ],
+        5: [
+          ['-ción/-sión', 'expansión, decisión, producción…'],
+          ['-ía', 'energía, fantasía…'],
+          ['HUE/HIE', 'hierba, huelga…'],
+          ['GEO-', 'geometría, geopolítica…'],
+          ['MP/MB/NV', 'compañía, enviar, también…'],
+          ['-BIR', 'escribir, recibir, prohibir (sin vivir/hervir/servir en este nivel)'],
+          ['-aje/-jería', 'viaje, mensaje, viajero, mensajería…'],
+        ],
+        6: [
+          ['Repaso mixto', 'Todas las reglas mezcladas para afianzar.'],
+          ['-BIR (reto)', 'Incluye vivir, hervir y servir mezclados con otros verbos en -bir'],
+          ['-aje/-jería', 'garaje, paisaje, relojería, mensajería…'],
+          ['Reto', 'Ideal para repasar antes de un examen.'],
+        ]
+      };
+      const list = byGrade[state.activeGrade] || [];
+      elTeacher.innerHTML = '';
+      list.forEach(([t, d])=>{
+        const box = document.createElement('div');
+        box.className = 'mini';
+        box.innerHTML = `<h3>${t}</h3><p>${d}</p>`;
+        elTeacher.appendChild(box);
+      });
+    }
+
+    function setGrade(g){
+      state.activeGrade = g;
+      state.progress.activeGrade = g;
+      saveProgress();
+      state.current = null;
+      state.locked = false;
+      renderTabs();
+      renderTeacherPanel();
+      renderStats();
+
+      // 🔥 Empieza automáticamente con una pregunta
+      next();
+    }
+
+    function renderStats(){
+      const p = calcGradeProgress(state.activeGrade);
+      elOk.textContent = state.progress.ok || 0;
+      elFail.textContent = state.progress.fail || 0;
+      elStreak.textContent = state.progress.streak || 0;
+      elDone.textContent = p.pct;
+      elPbar.style.width = `${p.pct}%`;
+
+      // Refresca también el % de cada nivel en la barra superior
+      renderTabs();
+    }
+
+    function qTitleText(q){
+      if(!q) return 'Pulsa “Siguiente” para empezar';
+      if(q.type==='plural') return `${q.base} → ¿plural?`;
+      if(q.type==='missing') return q.mask || 'Completa la palabra';
+      return q.prompt || 'Elige la opción correcta';
+    }
+
+    function qMetaText(q){
+      const p = calcGradeProgress(state.activeGrade);
+      const total = p.total || 0;
+      const seen = p.seen || 0;
+      const idx = Math.min(seen+1, total);
+      return `${gradeTitle(state.activeGrade)} · ${idx}/${total}`;
+    }
+
+    function renderQuestion(q){
+      elChoices.innerHTML = '';
+      if(!q){
+        elRuleName.textContent = '—';
+        elQmeta.textContent = qMetaText(null);
+        elQtitle.textContent = qTitleText(null);
+        elQprompt.textContent = 'Elige la palabra bien escrita (o el plural correcto). Las opciones se mezclan.';
+        elNote.textContent = 'Consejo rápido: puedes usarlo como dictado: dices la palabra o lees la pista y luego comprueban aquí.';
+        return;
+      }
+
+      elRuleName.textContent = RULES[q.rule] || q.rule;
+      elQmeta.textContent = qMetaText(q);
+
+      if(q.type==='choose'){
+        elQtitle.textContent = q.correct; // así ven la palabra cuando se bloquea
+        elQprompt.textContent = q.prompt || 'Elige la palabra bien escrita:';
+      }else if(q.type==='plural'){
+        elQtitle.textContent = q.base;
+        elQprompt.textContent = q.prompt || 'Elige el plural correcto:';
+      }else if(q.type==='missing'){
+        elQtitle.textContent = q.mask || 'Completa la palabra';
+        elQprompt.textContent = q.prompt || 'Elige la palabra completa:';
+      }else{
+        elQtitle.textContent = qTitleText(q);
+        elQprompt.textContent = q.prompt || 'Elige la opción correcta:';
+      }
+
+      const choices = buildChoices(q);
+      choices.forEach((txt, idx)=>{
+        const b = document.createElement('div');
+        b.className = 'choice';
+        b.tabIndex = 0;
+        b.setAttribute('role','button');
+        b.innerHTML = `<span>${txt}</span><small>${idx+1}</small>`;
+        b.addEventListener('click', ()=> selectChoice(txt, b));
+        b.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') selectChoice(txt, b); });
+        elChoices.appendChild(b);
+      });
+
+      elNote.textContent = (q.note && q.note.trim()) ? `Pista: ${q.note}` : 'Pista: fíjate en la regla del encabezado (arriba a la derecha).';
+
+      // Ocultar la respuesta hasta que elijan: ponemos título "neutro" si es choose
+      if(q.type==='choose') elQtitle.textContent = '¿Cuál está bien escrita?';
+
+      state.locked = false;
+    }
+
+    function lockChoices(){
+      state.locked = true;
+      $$('.choice', elChoices).forEach(c => c.style.pointerEvents = 'none');
+    }
+
+    function markChoices(q, chosen){
+      $$('.choice', elChoices).forEach(c=>{
+        const val = c.querySelector('span')?.textContent || '';
+        if(val === q.correct) c.classList.add('good');
+        if(val === chosen && chosen !== q.correct) c.classList.add('bad');
+      });
+    }
+
+    function selectChoice(val, btnEl){
+      if(!state.current || state.locked) return;
+      const q = state.current;
+
+      // Para detectar si el nivel se completa con esta pregunta
+      const beforePct = calcGradeProgress(state.activeGrade).pct;
+
+      const correct = (val === q.correct);
+      lockChoices();
+      markChoices(q, val);
+
+      // Mostrar respuesta en el título
+      elQtitle.textContent = q.type==='plural' ? `${q.base} → ${q.correct}` : q.correct;
+
+      // Guardar visto
+      state.progress.seen[q.id] = true;
+
+      if(correct){
+        state.progress.ok = (state.progress.ok||0) + 1;
+        state.progress.streak = (state.progress.streak||0) + 1;
+      }else{
+        state.progress.fail = (state.progress.fail||0) + 1;
+        state.progress.streak = 0;
+      }
+      saveProgress();
+      renderStats();
+
+      // ✅ NUEVO: si acierta, pasa automáticamente a la siguiente pregunta
+      // (dejamos un micro-retardo para que se vea el verde)
+      if(correct){
+        const afterPct = calcGradeProgress(state.activeGrade).pct;
+        const justCompleted = (beforePct < 100 && afterPct >= 100);
+
+        setTimeout(()=>{
+          if(justCompleted){
+            autoAdvanceLevel();
+          }else{
+            next();
+          }
+        }, 450);
+      }
+    }
+
+    function next(){
+      const q = pickNextQuestion();
+      state.current = q;
+      renderQuestion(q);
+      renderStats();
+    }
+
+    /**********************
+     *  MODALES
+     **********************/
+
+    const dlgHelp = $('#dlgHelp');
+    const dlgEdit = $('#dlgEdit');
+    const bankArea = $('#bankArea');
+
+    function openDialog(d){
+      if(typeof d.showModal === 'function') d.showModal();
+      else d.setAttribute('open','');
+    }
+    function closeDialog(d){
+      if(typeof d.close === 'function') d.close();
+      else d.removeAttribute('open');
+    }
+
+    document.addEventListener('click', (e)=>{
+      const t = e.target;
+      if(t && t.matches('[data-close]')){
+        const d = t.closest('dialog');
+        if(d) closeDialog(d);
+      }
+    });
+
+    $('#btnHelp').addEventListener('click', ()=> openDialog(dlgHelp));
+
+    $('#btnEdit').addEventListener('click', ()=>{
+      bankArea.value = localStorage.getItem(LS_BANK) || JSON.stringify(state.bank, null, 2);
+      openDialog(dlgEdit);
+    });
+
+    $('#btnSaveBank').addEventListener('click', ()=>{
+      const txt = bankArea.value.trim();
+      const parsed = safeJsonParse(txt, null);
+      if(!Array.isArray(parsed)){
+        alert('El banco no es un JSON válido (debe ser un array).');
+        return;
+      }
+      const withIds = ensureIds(parsed);
+      localStorage.setItem(LS_BANK, JSON.stringify(withIds, null, 2));
+      state.bank = withIds;
+      // si el progreso tiene ids ya inexistentes, no pasa nada
+      closeDialog(dlgEdit);
+      renderTabs();
+      renderTeacherPanel();
+      renderStats();
+      renderQuestion(null);
+    });
+
+    $('#btnExport').addEventListener('click', ()=>{
+      const data = localStorage.getItem(LS_BANK) || JSON.stringify(state.bank, null, 2);
+      navigator.clipboard?.writeText(data).then(()=>{
+        alert('Banco copiado al portapapeles. Pégalo donde quieras guardarlo.');
+      }).catch(()=>{
+        prompt('Copia el banco:', data);
+      });
+    });
+
+    $('#btnImport').addEventListener('click', ()=>{
+      const txt = prompt('Pega aquí tu banco JSON:');
+      if(!txt) return;
+      const parsed = safeJsonParse(txt, null);
+      if(!Array.isArray(parsed)){
+        alert('No parece un JSON válido (array).');
+        return;
+      }
+      const withIds = ensureIds(parsed);
+      localStorage.setItem(LS_BANK, JSON.stringify(withIds, null, 2));
+      state.bank = withIds;
+      bankArea.value = JSON.stringify(withIds, null, 2);
+      renderTabs();
+      renderTeacherPanel();
+      renderStats();
+      renderQuestion(null);
+    });
+
+    /**********************
+     *  BOTONES
+     **********************/
+
+    $('#btnNew').addEventListener('click', next);
+
+    $('#btnReset').addEventListener('click', ()=>{
+      if(!confirm('¿Seguro que quieres reiniciar el progreso?')) return;
+      state.progress = { activeGrade: state.activeGrade, seen: {}, ok:0, fail:0, streak:0 };
+      saveProgress();
+      state.current = null;
+      state.locked = false;
+      renderTabs();
+      renderTeacherPanel();
+      renderStats();
+      renderQuestion(null);
+    });
+
+    /**********************
+     *  ATAJOS
+     **********************/
+    window.addEventListener('keydown', (e)=>{
+      if(dlgHelp.open || dlgEdit.open) return;
+      if(e.key === ' '){ e.preventDefault(); next(); }
+      if(e.key === 'r' || e.key === 'R') $('#btnReset').click();
+      if(['1','2','3','4'].includes(e.key)){
+        const g = ({'1':3,'2':4,'3':5,'4':6})[e.key];
+        setGrade(g);
+      }
+    });
+
+    /**********************
+     *  ARRANQUE
+     **********************/
+    (function init(){
+      renderTabs();
+      renderTeacherPanel();
+      renderStats();
+
+      // 🔥 Al cargar, ya aparece la primera pregunta sin pulsar “Siguiente”
+      next();
+    })();
+
+  </script>
+</body>
+</html>
